@@ -1,7 +1,9 @@
 from django.shortcuts import render
 from django.db.models import Q 
 from .models import Category, Post, Author
-
+from django.shortcuts import render, get_object_or_404
+from .models import Post, Tag 
+from django.utils import timezone
 def get_author(user):
     qs = Author.objects.filter(user=user)
     if qs.exists():
@@ -62,3 +64,7 @@ def allposts(request):
         'posts': posts,
     }
     return render(request, 'all_posts.html', context)
+
+def tags_list(request):
+    tags = Tag.objects.all()
+    return render(request, "tags_list.html", {"tags": tags})
